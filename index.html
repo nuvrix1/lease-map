@@ -1,0 +1,61 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Lease map</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="map.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <button id="open" class="primary">Open JSON</button>
+    <input type="file" id="file" accept=".json,application/json" hidden>
+    <button id="save" disabled title="Download all listings, map features and notes">Save JSON</button>
+    <button id="compare" disabled>Compare</button>
+    <button id="filters-button" disabled aria-expanded="false" aria-controls="filters">Filters</button>
+  </header>
+  <p role="alert" id="error" hidden></p>
+  <section id="filters" hidden aria-label="Listing filters">
+    <label>Maximum rent<input type="number" id="rent" min="0" step="any"></label>
+    <label>Bedrooms<select id="beds"></select></label>
+    <label>Availability<select id="status"></select></label>
+    <label>Lease covers<input type="date" id="day"></label>
+    <label class="check"><input type="checkbox" id="unknown" disabled>Include uncertain dates</label>
+    <button id="reset">Clear filters</button>
+  </section>
+  <p id="start">Open a JSON file containing listing names and either x and y coordinates or latitude and longitude. See the README for the file format.</p>
+  <main hidden>
+    <section id="pane" aria-label="Listings">
+      <div class="tools">
+        <input type="search" placeholder="Search listings" aria-label="Search listings" id="query" spellcheck="false" autocomplete="off">
+        <select aria-label="Sort listings" id="sort">
+          <option value="id">Listing order</option>
+          <option value="rent">Lowest rent</option>
+          <option value="-rent">Highest rent</option>
+          <option value="walk">Shortest walk</option>
+          <option value="-walk">Longest walk</option>
+        </select>
+      </div>
+      <div id="count"></div>
+      <div id="list"></div>
+    </section>
+    <div role="separator" tabindex="0" aria-label="List width" aria-orientation="vertical" id="list-divider"></div>
+    <section id="map" tabindex="0" aria-label="Listing map. Use arrows to pan, plus and minus to zoom, Home to fit.">
+      <svg id="base" aria-hidden="true"></svg>
+      <div id="pins"></div>
+      <div id="controls">
+        <button id="less" aria-label="Zoom out">-</button>
+        <button id="more" aria-label="Zoom in">+</button>
+        <button id="fit">Fit</button>
+      </div>
+    </section>
+  </main>
+  <dialog>
+    <div class="bar"><h2></h2><button id="close">Close</button></div>
+    <div id="detail"></div>
+  </dialog>
+</body>
+</html>
